@@ -1,9 +1,9 @@
 const { success } = require("zod");
-const {appError} = require("../errors/AppError");
+const {AppError} = require("../errors/AppError");
 const errorHandler = (error,req,res,next) =>{
 
     console.log(error);
-    if(error instanceof appError){
+    if(error instanceof AppError){
         return res.status(error.statusCode).json({
             success:false,
             message:error.message

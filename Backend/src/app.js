@@ -15,6 +15,16 @@ const logger = require("./middleware/logger.middleware");
 app.use(logger);
 
 const errorHandler = require("./middleware/error.middleware");
+
+// Razorpay webhook: preserve the original raw request body
+app.use(
+    "/api/payment/webhook",
+    express.raw({
+        type: "application/json",
+        limit: "1mb"
+    })
+);
+
 app.use(express.json({
     limit: "1mb"
 }));
