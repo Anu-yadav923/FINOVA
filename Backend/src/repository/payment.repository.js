@@ -189,6 +189,23 @@ const findPaymentOrderForUpdate = async (
     return result.rows[0] || null;
 };
 
+const findPaymentOrderForWebhookUpdate = async (
+    client,
+    gatewayOrderId
+) => {
+    const result = await client.query(
+        `
+            SELECT *
+            FROM payment_orders
+            WHERE gateway_order_id = $1
+            FOR UPDATE;
+        `,
+        [gatewayOrderId]
+    );
+
+    return result.rows[0] || null;
+};
+
 const findCapturedAttemptByPaymentOrderId = async (
     client,
     paymentOrderId
@@ -218,5 +235,6 @@ module.exports = {
     findPaymentAttemptByGatewayPaymentId,
     updatePaymentAttempt,
     findPaymentOrderForUpdate,
-    findCapturedAttemptByPaymentOrderId
+    findCapturedAttemptByPaymentOrderId,
+    findPaymentOrderForWebhookUpdate
 };
