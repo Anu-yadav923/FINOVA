@@ -79,7 +79,8 @@ const createPaymentAttempt = async (
         gatewayPaymentId,
         amountPaise,
         status,
-        method
+        method,
+        failureReason = null
     }
 ) => {
     const result = await client.query(
@@ -89,9 +90,10 @@ const createPaymentAttempt = async (
                 gateway_payment_id,
                 amount_paise,
                 status,
-                method
+                method,
+                failure_reason
             )
-            VALUES ($1, $2, $3, $4, $5)
+            VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *
         `,
         [
@@ -99,7 +101,8 @@ const createPaymentAttempt = async (
             gatewayPaymentId,
             amountPaise,
             status,
-            method
+            method,
+            failureReason
         ]
     );
 

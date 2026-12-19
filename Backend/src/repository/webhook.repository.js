@@ -53,7 +53,7 @@ const updateWebhookEventStatus = async (
         SET
             status = $1,
             processed_at = CASE
-                WHEN $1 = 'PROCESSED' THEN NOW()
+                WHEN $1::varchar = 'PROCESSED'::varchar THEN NOW()
                 ELSE processed_at
             END
         WHERE event_id = $2

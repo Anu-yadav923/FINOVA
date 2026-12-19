@@ -3,7 +3,9 @@ const {
     verifyRazorpayWebhookSignature
 } = require("../utils/razorpayWebhookSignature");
 
-
+const {
+    processRazorpayWebhook
+} = require("../services/payment.webhook.service");
 
 const razorpayWebhookController = async (req, res, next) => {
 
@@ -29,12 +31,21 @@ const razorpayWebhookController = async (req, res, next) => {
             });
         }
 
-        // We'll process verified events in our next step.
+        const eventId = req.headers["x-razorpay-event-id"];
+
+        const event = JSON.parse(rawBody.toString("utf8"));
+
+        const result = await processRazorpayWebhook(
+            eventId,
+            event
+        );
 
         return res.status(200).json({
             success: true,
-            message: "Webhook signature verified"
+            ...result
         });
+
+       
 
     } catch (error) {
         next(error);
