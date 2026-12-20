@@ -19,34 +19,22 @@ The project focuses on important financial-system concepts such as database tran
 - **Security:** Input validation, rate limiting, Helmet, and CORS configuration.
 
 
-
 ## Technology Stack
 
- Technology                           Purpose 
-
- Node.js                            JavaScript runtime 
-
- Express.js                         Backend framework 
-
- PostgreSQL                         Relational database 
-
- pg                                 PostgreSQL database connectivity 
-
- JWT                                Authentication 
-
- Zod                                Request data validation 
-
- Razorpay                           Payment gateway integration 
-
- Helmet                             HTTP security headers 
-
- CORS                               Cross-origin resource sharing 
-
- Express Rate Limit                 API rate limiting 
-
- dotenv                             Environment variable management 
-
- ngrok                              Local webhook testing 
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| PostgreSQL | Relational database |
+| pg | PostgreSQL database connectivity |
+| JWT | Authentication |
+| Zod | Request data validation |
+| Razorpay | Payment gateway integration |
+| Helmet | HTTP security headers |
+| CORS | Cross-origin resource sharing |
+| Express Rate Limit | API rate limiting |
+| dotenv | Environment variable management |
+| ngrok | Local webhook testing |
 
 
 
@@ -81,13 +69,16 @@ Finova/
 
 ### 1. Clone the repository
 
+```bash
 git clone https://github.com/Anu-yadav923/FINOVA
 cd Finova/Backend
+```
 
 ### 2. Install dependencies
 
+```bash
 npm install
-
+```
 
 ### 3. Configure environment variables
 
@@ -95,6 +86,7 @@ Create a `.env` file inside the `Backend` directory.
 
 Add the required configuration variables:
 
+```env
 PORT=5000
 DATABASE_URL=your_postgresql_connection_string
 JWT_SECRET=your_jwt_secret
@@ -102,29 +94,37 @@ JWT_SECRET=your_jwt_secret
 RAZORPAY_KEY_ID=your_razorpay_test_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_test_key_secret
 RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
+```
 
 Replace the placeholder values with your own local configuration.
 
 ### 4. Start the backend server
 
+```bash
 node server.js
+```
 
 The backend server will run at:
 
+```text
 http://localhost:5000
+```
 
 
 
 ## Payment API Endpoints
 
+Base URL:
+
+```text
 http://localhost:5000/api/payment
+```
 
-
- Method                  Endpoint                                                    Description 
-
- POST                `/create-order`                           Creates a new Razorpay payment order 
- POST                `/verify`                                 Verifies payment signature and processes successful payment 
- POST                 `/webhook`                                Handles Razorpay payment events securely 
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/create-order` | Creates a new Razorpay payment order |
+| POST | `/verify` | Verifies payment signature and processes successful payment |
+| POST | `/webhook` | Handles Razorpay payment events securely |
 
 ### Payment Flow
 
@@ -137,7 +137,6 @@ http://localhost:5000/api/payment
 7. Successful payments are processed atomically, updating the wallet balance and financial records.
 
 **Note:** The webhook endpoint uses Razorpay signature verification instead of JWT authentication.
-
 
 
 ## Security and Reliability
