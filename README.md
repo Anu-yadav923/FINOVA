@@ -53,23 +53,27 @@ The project focuses on important financial-system concepts such as database tran
 
 ## Project Structure
 
+```text
 Finova/
 │
 ├── Backend/
 │   ├── src/
-│   │   ├── config/          # Database and payment gateway configuration
-│   │   ├── controllers/     # Handle incoming API requests
-│   │   ├── errors/          # Custom application errors
-│   │   ├── middleware/      # Authentication, validation and security
-│   │   ├── repository/      # Database queries
-│   │   ├── routes/          # API route definitions
-│   │   ├── services/        # Business logic
-│   │   └── utils/           # Helper functions
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── errors/
+│   │   ├── middleware/
+│   │   ├── repository/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
 │   │
-│   ├── server.js            # Starts the backend server
-│   └── package.json         # Backend dependencies
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
 │
 └── README.md
+```
+
 
 
 
@@ -149,3 +153,5 @@ Finova implements several mechanisms to improve the security and reliability of 
 - **Webhook Signature Verification:** Validates that incoming Razorpay webhook requests are authentic.
 - **Webhook Event Tracking:** Stores and tracks processed webhook events to prevent duplicate processing.
 - **Error Handling:** Uses centralized error handling for consistent API responses.
+
+
