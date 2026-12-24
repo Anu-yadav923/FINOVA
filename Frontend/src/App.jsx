@@ -8,6 +8,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 import "./App.css";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Wallet from "./pages/Wallet";
 
 // Layout for pages that require the dashboard sidebar and topbar
 function DashboardLayout() {
@@ -23,6 +25,7 @@ function DashboardLayout() {
                 <div className="dashboard-content">
                     <Routes>
                         <Route path="/" element={<Dashboard />} />
+                        <Route path="/wallet" element={<Wallet />} />
                     </Routes>
                 </div>
 
