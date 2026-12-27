@@ -10,6 +10,7 @@ function Wallet() {
     const [amount, setAmount] = useState("");
     const [paymentError, setPaymentError] = useState("");
     const [paymentSuccess, setPaymentSuccess] = useState("");
+    const [paymentLoading, setPaymentLoading] = useState(false);
 
     useEffect(() => {
         const fetchAccount = async () => {
@@ -39,11 +40,15 @@ function Wallet() {
         setPaymentSuccess("");
         setPaymentError("");
 
+        if (paymentLoading) return;
+
 
         if (!amount || Number(amount) <= 0) {
             setPaymentError("Please enter a valid amount.");
             return;
         }
+
+        setPaymentLoading(true);
 
         try {
             const amountPaise = Math.round(Number(amount) * 100);
@@ -82,12 +87,19 @@ function Wallet() {
                         setAmount("");
 
                         setPaymentSuccess("Money added successfully!");
+                        setPaymentLoading(false);
 
                     } catch (error) {
                         setPaymentError(
                             error.response?.data?.message ||
                             "Payment verification failed."
                         );
+                        setPaymentLoading(false);
+                    }
+                },
+                modal: {
+                    ondismiss: function () {
+                        setPaymentLoading(false);
                     }
                 },
 
@@ -96,6 +108,8 @@ function Wallet() {
                     color: "#4f46e5"
                 }
             };
+
+
 
             const razorpay = new window.Razorpay(options);
 
@@ -107,6 +121,7 @@ function Wallet() {
                 error.response?.data?.message ||
                 "Unable to create payment order."
             );
+            setPaymentLoading(false);
         }
     };
 
@@ -167,8 +182,11 @@ function Wallet() {
                     <p className="payment-success">{paymentSuccess}</p>
                 )}
 
-                <button onClick={handleAddMoney}>
-                    Add Money
+                <button
+                    onClick={handleAddMoney}
+                    disabled={paymentLoading}
+                >
+                    {paymentLoading ? "Processing..." : "Add Money"}
                 </button>
             </div>
 

@@ -91,3 +91,8 @@
     font-size: 14px;
     font-weight: 600;
 }
+
+.add-money-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
